@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the best coffee shops near you with our ultimate guide. Find top-rated specialty cafes, cozy neighborhood spots, and expert barista recommendations for the perfect brew.">
+    <title>Best Coffee Shops: Ultimate Guide to Top-Rated Cafes & Specialty Brews</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        :root {
+            --primary-brown: #3E2723;
+            --light-brown: #5D4037;
+            --accent-orange: #FF9800;
+            --light-cream: #FFF8F0;
+            --medium-cream: #EFEBE9;
+            --dark-text: #2C1810;
+            --light-text: #8D6E63;
+            --success-green: #4CAF50;
+            --shadow: 0 8px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--light-cream);
+            color: var(--dark-text);
+            line-height: 1.7;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .main-header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--accent-orange);
+            font-size: 28px;
+        }
+        
+        .logo-text {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-brown);
+        }
+        
+        .logo-text span {
+            color: var(--accent-orange);
+        }
+        
+        .main-nav {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--light-brown);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-orange);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-orange);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: var(--medium-cream);
+            border-radius: 50px;
+            padding: 8px 15px;
+        }
+        
+        .search-box input {
+            border: none;
+            background: transparent;
+            padding: 5px 10px;
+            width: 180px;
+            font-size: 14px;
+            color: var(--light-brown);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+        }
+        
+        .search-icon {
+            color: var(--light-text);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--primary-brown);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(62,39,35,0.9) 0%, rgba(93,64,55,0.85) 100%), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 60px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 152, 0, 0.2);
+            color: var(--accent-orange);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--accent-orange);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+        
+        /* City Filter */
+        .city-filter-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            color: var(--primary-brown);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .city-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .city-btn {
+            padding: 12px 25px;
+            background-color: white;
+            border: 2px solid var(--medium-cream);
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--light-brown);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .city-btn:hover, .city-btn.active {
+            background-color: var(--primary-brown);
+            color: white;
+            border-color: var(--primary-brown);
+        }
+        
+        /* Coffee Shops Grid */
+        .coffee-shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .shop-card {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .shop-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .shop-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent-orange);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+        }
+        
+        .shop-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .shop-content {
+            padding: 25px;
+        }
+        
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .shop-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-brown);
+            margin-bottom: 5px;
+        }
+        
+        .shop-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: var(--medium-cream);
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .star-icon {
+            color: var(--accent-orange);
+        }
+        
+        .shop-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--light-text);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .shop-description {
+            color: var(--light-brown);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        
+        .shop-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .feature {
+            background-color: var(--medium-cream);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--light-brown);
+        }
+        
+        .shop-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .shop-price {
+            font-weight: 700;
+            color: var(--primary-brown);
+            font-size: 18px;
+        }
+        
+        .shop-price span {
+            font-size: 14px;
+            color: var(--light-text);
+            font-weight: 400;
+        }
+        
+        .view-details-btn {
+            background-color: var(--primary-brown);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .view-details-btn:hover {
+            background-color: var(--accent-orange);
+        }
+        
+        /* Guide Section */
+        .guide-section {
+            background-color: white;
+            border-radius: 20px;
+            padding: 60px;
+            margin-bottom: 80px;
+            box-shadow: var(--shadow);
+        }
+        
+        .guide-title {
+            font-size: 36px;
+            color: var(--primary-brown);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .guide-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+        
+        .guide-card:hover {
+            background-color: var(--light-cream);
+            transform: translateY(-5px);
+        }
+        
+        .guide-icon {
+            font-size: 50px;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+        }
+        
+        .guide-card-title {
+            font-size: 22px;
+            color: var(--primary-brown);
+            margin-bottom: 15px;
+        }
+        
+        .guide-card-text {
+            color: var(--light-brown);
+            font-size: 15px;
+        }
+        
+        /* Comparison Section */
+        .comparison-section {
+            margin-bottom: 80px;
+        }
+        
+        .comparison-table {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background-color: var(--primary-brown);
+            color: white;
+        }
+        
+        th {
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid var(--medium-cream);
+            transition: var(--transition);
+        }
+        
+        tbody tr:hover {
+            background-color: var(--light-cream);
+        }
+        
+        td {
+            padding: 20px;
+        }
+        
+        .rating-cell {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Newsletter */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--light-brown) 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .newsletter-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .newsletter-text {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--accent-orange);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .newsletter-btn:hover {
+            background-color: #FFB74D;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background-color: var(--primary-brown);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--accent-orange);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #D7CCC8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-orange);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent-orange);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            color: #BCAAA4;
+        }
+        
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-orange);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 40px;
+            }
+            
+            .guide-section {
+                padding: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .main-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .search-box input {
+                width: 140px;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .coffee-shops-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .guide-section {
+                padding: 30px 20px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input, .newsletter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-coffee logo-icon"></i>
+                <div class="logo-text">Bean<span>Finder</span></div>
+            </div>
+            
+            <nav class="main-nav" id="mainNav">
+                <a href="#top-shops" class="nav-link">Top Shops</a>
+                <a href="#guide" class="nav-link">Expert Guide</a>
+                <a href="#comparison" class="nav-link">Comparison</a>
+                <a href="#newsletter" class="nav-link">Newsletter</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Search coffee shops...">
+                </div>
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-award"></i> ULTIMATE GUIDE 2024
+            </div>
+            <h1 class="hero-title">Discover the Best Coffee Shops Near You</h1>
+            <p class="hero-subtitle">Our comprehensive guide helps you find top-rated specialty cafes, cozy neighborhood spots, and hidden gems with expert barista recommendations for the perfect brew every time.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1,250+</div>
+                    <div class="stat-label">Coffee Shops Reviewed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">48</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.8</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Updated Listings</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- City Filter -->
+        <section class="city-filter-section">
+            <h2 class="section-title">Find the Best Coffee Shops by City</h2>
+            <div class="city-filter" id="cityFilter">
+                <button class="city-btn active" data-city="all">All Cities</button>
+                <button class="city-btn" data-city="new-york">New York</button>
+                <button class="city-btn" data-city="los-angeles">Los Angeles</button>
+                <button class="city-btn" data-city="chicago">Chicago</button>
+                <button class="city-btn" data-city="seattle">Seattle</button>
+                <button class="city-btn" data-city="portland">Portland</button>
+                <button class="city-btn" data-city="austin">Austin</button>
+                <button class="city-btn" data-city="san-francisco">San Francisco</button>
+            </div>
+        </section>
+
+        <!-- Coffee Shops Grid -->
+        <section id="top-shops">
+            <h2 class="section-title">Top-Rated Coffee Shops</h2>
+            <div class="coffee-shops-grid" id="coffeeShopsGrid">
+                <!-- Shop 1 -->
+                <div class="shop-card" data-city="new-york">
+                    <div class="shop-badge">Editor's Pick</div>
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Specialty coffee bar with professional espresso machines and minimalist design" class="shop-image">
+                    <div class="shop-content">
+                        <div class="shop-header">
+                            <div>
+                                <h3 class="shop-name">The Daily Grind</h3>
+                                <div class="shop-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Manhattan, New York</span>
+                                </div>
+                            </div>
+                            <div class="shop-rating">
+                                <i class="fas fa-star star-icon"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="shop-description">Award-winning specialty coffee shop with single-origin beans, expert pour-overs, and a minimalist aesthetic. Known for their exceptional flat whites.</p>
+                        <div class="shop-features">
+                            <span class="feature">Specialty Roasts</span>
+                            <span class="feature">Free Wi-Fi</span>
+                            <span class="feature">Outdoor Seating</span>
+                            <span class="feature">Pastries</span>
+                        </div>
+                        <div class="shop-actions">
+                            <div class="shop-price">$$ <span>Moderate</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shop 2 -->
+                <div class="shop-card" data-city="los-angeles">
+                    <div class="shop-badge">Trending</div>
+                    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Bright cafe with lush plants, natural light, and artisan latte art" class="shop-image">
+                    <div class="shop-content">
+                        <div class="shop-header">
+                            <div>
+                                <h3 class="shop-name">Brew & Bloom</h3>
+                                <div class="shop-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Silver Lake, Los Angeles</span>
+                                </div>
+                            </div>
+                            <div class="shop-rating">
+                                <i class="fas fa-star star-icon"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="shop-description">Botanical-themed cafe with exceptional espresso drinks, vegan pastries, and a serene atmosphere. Perfect for remote work or weekend brunch.</p>
+                        <div class="shop-features">
+                            <span class="feature">Plant-Based Options</span>
+                            <span class="feature">Instagrammable</span>
+                            <span class="feature">Co-working Space</span>
+                            <span class="feature">Cold Brew Bar</span>
+                        </div>
+                        <div class="shop-actions">
+                            <div class="shop-price">$$$ <span>Premium</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shop 3 -->
+                <div class="shop-card" data-city="seattle">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Industrial coffee roastery with exposed brick and copper brewing equipment" class="shop-image">
+                    <div class="shop-content">
+                        <div class="shop-header">
+                            <div>
+                                <h3 class="shop-name">Urban Roastworks</h3>
+                                <div class="shop-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Capitol Hill, Seattle</span>
+                                </div>
+                            </div>
+                            <div class="shop-rating">
+                                <i class="fas fa-star star-icon"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="shop-description">In-house micro-roastery with direct trade beans, innovative brewing methods, and coffee education workshops. Industrial chic space with a focus on sustainability.</p>
+                        <div class="shop-features">
+                            <span class="feature">On-site Roasting</span>
+                            <span class="feature">Coffee Classes</span>
+                            <span class="feature">Eco-Friendly</span>
+                            <span class="feature">Dog Friendly</span>
+                        </div>
+                        <div class="shop-actions">
+                            <div class="shop-price">$$ <span>Moderate</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guide Section -->
+        <section class="guide-section" id="guide">
+            <h2 class="guide-title">How to Identify the Best Coffee Shops</h2>
+            <p style="text-align: center; color: var(--light-brown); max-width: 800px; margin: 0 auto 50px; font-size: 18px;">
+                Finding truly exceptional coffee requires more than just following crowds. Our expert guide helps you evaluate quality, atmosphere, and value to discover your perfect coffee spot.
+            </p>
+            
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <i class="fas fa-coffee guide-icon"></i>
+                    <h3 class="guide-card-title">Bean Quality & Freshness</h3>
+                    <p class="guide-card-text">The best coffee shops source high-quality beans, provide roast dates, and offer single-origin options. Look for shops that prioritize freshness and transparency about their suppliers.</p>
+                </div>
+                
+                <div class="guide-card">
+                    <i class="fas fa-user-tie guide-icon"></i>
+                    <h3 class="guide-card-title">Skilled Baristas</h3>
+                    <p class="guide-card-text">Expert baristas make all the difference. They understand extraction, can recommend based on your preferences, and consistently produce excellent drinks. Look for shops that invest in staff training.</p>
+                </div>
+                
+                <div class="guide-card">
+                    <i class="fas fa-heart guide-icon"></i>
+                    <h3 class="guide-card-title">Atmosphere & Experience</h3>
+                    <p class="guide-card-text">The environment should complement the coffee. Whether you prefer cozy and quiet or vibrant and social, the best coffee shops create intentional spaces that enhance your visit.</p>
+                </div>
+            </div>
+            
+            <!-- Internal Link -->
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#top-shops" class="view-details-btn" style="display: inline-block; text-decoration: none; font-size: 16px; padding: 15px 35px;">
+                    Explore Our Top-Rated Coffee Shops
+                </a>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section class="comparison-section" id="comparison">
+            <h2 class="section-title">Coffee Shop Comparison</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Coffee Shop</th>
+                            <th>Location</th>
+                            <th>Specialty</th>
+                            <th>Rating</th>
+                            <th>Price Range</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>The Daily Grind</td>
+                            <td>New York, NY</td>
+                            <td>Single-Origin Pour Overs</td>
+                            <td class="rating-cell">
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                4.9
+                            </td>
+                            <td>$$</td>
+                        </tr>
+                        <tr>
+                            <td>Brew & Bloom</td>
+                            <td>Los Angeles, CA</td>
+                            <td>Latte Art & Plant-Based</td>
+                            <td class="rating-cell">
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star-half-alt star-icon"></i>
+                                4.7
+                            </td>
+                            <td>$$$</td>
+                        </tr>
+                        <tr>
+                            <td>Urban Roastworks</td>
+                            <td>Seattle, WA</td>
+                            <td>In-House Roasting</td>
+                            <td class="rating-cell">
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                <i class="fas fa-star star-icon"></i>
+                                4.8
+                            </td>
+                            <td>$$</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter-section" id="newsletter">
+            <h2 class="newsletter-title">Stay Updated on the Best Coffee</h2>
+            <p class="newsletter-text">Join our weekly newsletter to discover new coffee shops, brewing tips, and exclusive discounts from our partners.</p>
+            
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe Now</button>
+            </form>
+            
+            <p style="font-size: 14px; opacity: 0.7; margin-top: 20px;">
+                We respect your privacy. Unsubscribe at any time.
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer" id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BeanFinder</h3>
+                    <p style="color: #D7CCC8; margin-bottom: 20px;">Your trusted guide to discovering exceptional coffee experiences worldwide since 2015.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#top-shops">Top Coffee Shops</a></li>
+                        <li><a href="#guide">Expert Guide</a></li>
+                        <li><a href="#comparison">Shop Comparison</a></li>
+                        <li><a href="#newsletter">Newsletter</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Brewing Guides</a></li>
+                        <li><a href="#">Coffee Types</a></li>
+                        <li><a href="#">Bean Origins</a></li>
+                        <li><a href="#">Barista Tools</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:hello@beanfinder.com">hello@beanfinder.com</a></li>
+                        <li><a href="#">Submit a Coffee Shop</a></li>
+                        <li><a href="#">Partnerships</a></li>
+                        <li><a href="#">Press Inquiries</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 BeanFinder. All rights reserved. | Images from Unsplash | 
+                    <!-- External Link -->
+                    <a href="https://www.ncausa.org/about-coffee/what-is-specialty-coffee" style="color: #FFB74D; text-decoration: none;" target="_blank">Learn about specialty coffee standards</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // City Filter Functionality
+        const cityButtons = document.querySelectorAll('.city-btn');
+        const shopCards = document.querySelectorAll('.shop-card');
+        
+        cityButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                cityButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const selectedCity = button.getAttribute('data-city');
+                
+                // Show/hide shop cards based on selection
+                shopCards.forEach(card => {
+                    if (selectedCity === 'all' || card.getAttribute('data-city') === selectedCity) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // View Details Button
+        const viewDetailsButtons = document.querySelectorAll('.view-details-btn');
+        
+        viewDetailsButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const shopName = button.closest('.shop-card').querySelector('.shop-name').textContent;
+                alert(`Detailed information about "${shopName}" would open here. In a full application, this would navigate to a dedicated page with reviews, photos, menu, and location details.`);
+            });
+        });
+
+        // Newsletter Form Submission
+        const newsletterForm = document.getElementById('newsletterForm');
+        
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterForm.querySelector('input[type="email"]').value;
+            
+            // In a real application, this would send data to a server
+            alert(`Thank you for subscribing with ${email}! You'll receive our next coffee shop discovery newsletter.`);
+            newsletterForm.reset();
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Search Functionality
+        const searchInput = document.querySelector('.search-box input');
+        
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            if (searchTerm.length > 0) {
+                shopCards.forEach(card => {
+                    const shopName = card.querySelector('.shop-name').textContent.toLowerCase();
+                    const shopDesc = card.querySelector('.shop-description').textContent.toLowerCase();
+                    const shopLocation = card.querySelector('.shop-location span').textContent.toLowerCase();
+                    
+                    if (shopName.includes(searchTerm) || shopDesc.includes(searchTerm) || shopLocation.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            } else {
+                // Reset to current filter if search is cleared
+                const activeCity = document.querySelector('.city-btn.active').getAttribute('data-city');
+                
+                shopCards.forEach(card => {
+                    if (activeCity === 'all' || card.getAttribute('data-city') === activeCity) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
